@@ -86,6 +86,7 @@ img { max-width: 100%; }
 /* ---------- masthead ---------- */
 
 .masthead {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -112,6 +113,25 @@ img { max-width: 100%; }
   letter-spacing: 0.005em;
   color: var(--muted);
 }
+
+.lang {
+  position: absolute;
+  top: clamp(2rem, 6vh, 3.25rem);
+  right: var(--pad);
+  display: flex;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
+.lang [aria-current] { color: var(--ink); }
+
+.lang a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang a:hover { color: var(--ink); }
 
 /* ---------- shared ---------- */
 
@@ -180,6 +200,11 @@ img { max-width: 100%; }
   font-weight: 400;
   text-wrap: balance;
 }
+
+/* Danish runs longer. Measured the same way: "Tyggegummi" alone is 4.86em and the
+   whole line is 10.91em, so 5.2em gives three lines with no line wider than the
+   first word. */
+html[lang="da"] .hero h1 { max-width: 5.2em; }
 
 .lede {
   max-width: var(--measure);
