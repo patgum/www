@@ -21,11 +21,19 @@
   --page: 1280px;
   --pad: max(var(--gutter), (100% - var(--page)) / 2);
 
+  /* Mobile: top inset matches the side inset. Desktop keeps its own scale below. */
+  --pad-top: var(--gutter);
+
   font-family: "Founders Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 17px;
 }
 
-@media (min-width: 60rem) { :root { font-size: 19px; } }
+@media (min-width: 60rem) {
+  :root {
+    font-size: 19px;
+    --pad-top: clamp(2rem, 6vh, 3.25rem);
+  }
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -85,14 +93,22 @@ img { max-width: 100%; }
 
 /* ---------- masthead ---------- */
 
+/* Empty 1fr either side keeps the identity block centred on the page while the
+   language switch sits right; align-items centres the switch against it. */
 .masthead {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  padding: var(--pad-top) var(--pad) 0;
+  text-align: center;
+}
+
+.masthead__id {
+  grid-column: 2;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.95rem;
-  padding: clamp(2rem, 6vh, 3.25rem) var(--pad) 0;
-  text-align: center;
 }
 
 .masthead__logo {
@@ -115,12 +131,12 @@ img { max-width: 100%; }
 }
 
 .lang {
-  position: absolute;
-  top: clamp(2rem, 6vh, 3.25rem);
-  right: var(--pad);
+  grid-column: 3;
+  justify-self: end;
   display: flex;
   gap: 0.55rem;
   font-size: 0.78rem;
+  line-height: 1;
   letter-spacing: 0.08em;
 }
 
